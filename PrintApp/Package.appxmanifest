@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package 
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"  
+  xmlns:iot2="http://schemas.microsoft.com/appx/manifest/iot/windows10/2" 
+  xmlns:printsupport="http://schemas.microsoft.com/appx/manifest/printsupport/windows10" 
+  IgnorableNamespaces="uap mp">
+  
+  <Identity
+    Name="b65f4916-9199-46a3-8d41-f95fa5ca4dcd"
+    Publisher="CN=U59166"
+    Version="1.0.0.0" />
+
+  <mp:PhoneIdentity PhoneProductId="b65f4916-9199-46a3-8d41-f95fa5ca4dcd" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+
+  <Properties>
+    <DisplayName>PrintApp</DisplayName>
+    <PublisherDisplayName>U59166</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.0.0" MaxVersionTested="10.0.0.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="x-generate"/>
+  </Resources>
+
+  <Applications>
+    <Application Id="App"
+                 desktop4:SupportsMultipleInstances="true"
+                 iot2:SupportsMultipleInstances="true"
+      Executable="$targetnametoken$.exe"
+      EntryPoint="PrintApp.App">
+      <uap:VisualElements
+        DisplayName="PrintApp"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        Description="PrintApp"
+        BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png"/>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <printsupport:Extension  Category="windows.printSupportWorkflow"   
+            EntryPoint="PsaBackgroundTasks.PrintSupportWorkflowSample" />
+      </Extensions>
+    </Application>
+    
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+  </Capabilities>
+
+</Package>
